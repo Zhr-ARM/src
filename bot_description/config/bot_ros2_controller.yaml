@@ -1,0 +1,39 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+    use_sim_time: true
+
+    bot_joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    # 【重要修改1】必须在这里告诉管理器，bot_diff_drive_controller 是什么类型
+    bot_diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+# -------------------------------------------------------------------
+
+bot_diff_drive_controller:
+  # 【重要修改2】这里必须是双下划线 ros__parameters
+  ros__parameters:
+    # 【建议修改】去掉前面的星号，除非你确定在 URDF 里用了前缀。通常直接写关节名即可
+    left_wheel_names: ["left_wheel_joint"]
+    right_wheel_names: ["right_wheel_joint"]
+
+    wheel_separation: 0.20
+    wheel_radius: 0.032
+
+    wheel_separation_multiplier: 1.0
+    left_wheel_radius_multiplier: 1.0
+    right_wheel_radius_multiplier: 1.0
+
+    publish_rate: 50.0
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+    pose_covariance_diagonal: [0.001, 0.001, 0.0, 0.0, 0.0, 0.01]
+    twist_covariance_diagonal: [0.001, 0.001, 0.0, 0.0, 0.0, 0.01]
+
+    open_loop: true
+    enable_odom_tf: true
+
+    cmd_vel_timeout: 0.5
+    use_stamped_vel: false

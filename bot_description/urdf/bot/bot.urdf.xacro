@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robot">
+    <xacro:include filename="$(find bot_description)/urdf/bot/base.urdf.xacro"/>
+    <!-- 传感器组件-->
+    <xacro:include filename="$(find bot_description)/urdf/sensor/laser.urdf.xacro"/>
+    <xacro:include filename="$(find bot_description)/urdf/sensor/camera.urdf.xacro"/>
+    <xacro:include filename="$(find bot_description)/urdf/sensor/imu.urdf.xacro"/>
+
+    <xacro:base_xacro length="0.12" radius="0.1"/>
+    <!-- 传感器 -->
+    <xacro:imu_xacro xyz="0.0 0.0 0.02" />
+    <xacro:laser_xacro xyz="0.0 0.0 0.10" />
+    <xacro:camera_xacro xyz="0.1 0.0 0.075" />
+    <!-- 执行器组件 -->
+    <xacro:include filename="$(find bot_description)/urdf/bot/actuator/wheel.urdf.xacro"/>
+    <xacro:include filename="$(find bot_description)/urdf/bot/actuator/caster.urdf.xacro"/>
+    <!-- 执行器主动轮+从动轮 -->
+    <xacro:wheel_xacro wheel_name="left" xyz="0 0.1 -0.052"/>
+    <xacro:wheel_xacro wheel_name="right" xyz="0 -0.1 -0.052"/>
+    <xacro:caster_xacro caster_name="left" xyz="0.08 0.0 -0.076"/>
+    <xacro:caster_xacro caster_name="back" xyz="-0.08 0 -0.076"/>
+    <!-- Gazebo 插件-->
+    <xacro:include filename="$(find bot_description)/urdf/bot/plugins/gazebo_control_plugin.xacro"/>
+    <xacro:include filename="$(find bot_description)/urdf/bot/plugins/gazebo_sensor_plugin.xacro" />
+    <xacro:gazebo_sensor_plugin />
+    <!-- <xacro:gazebo_control_pulgin /> -->
+    <xacro:include filename="$(find bot_description)/urdf/bot/bot.ros2_control.xacro" />
+    <xacro:bot_ros2_control config_file="$(find bot_description)/config/bot_ros2_controller.yaml" />
+</robot>
